@@ -18,6 +18,12 @@
     <ClCompile Include="GameplayMonitor\Logger.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="GameplayMonitor\Detection.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GameplayMonitor\Telemetry.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="GameplayMonitor\Processes.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -32,6 +38,12 @@
     <ClInclude Include="GameplayMonitor\Logger.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="GameplayMonitor\Detection.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GameplayMonitor\Telemetry.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="GameplayMonitor\Processes.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -43,7 +55,7 @@
     <Text Include="GameplayMonitor\Blacklist.txt">
       <Filter>Resource Files</Filter>
     </Text>
-    <Text Include="GameplayMonitor\logs.txt">
+    <Text Include="GameplayMonitor\SampleTelemetry.csv">
       <Filter>Resource Files</Filter>
     </Text>
   </ItemGroup>

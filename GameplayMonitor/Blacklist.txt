@@ -1,0 +1,5 @@
+# One process name per line. Upper/lower case does not matter.
+cheatengine.exe
+cheatengine-i386.exe
+cheatengine-x86_64.exe
+cheatengine-x86_64-SSE4-AVX2.exe

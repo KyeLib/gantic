@@ -63,24 +63,26 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)GameplayMonitor</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>C:\Users\libby\source\repos\Gameplay-Behavior-Monitor\GameplayMonitor</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <LinkIncremental>true</LinkIncremental>
+    <LinkIncremental>false</LinkIncremental>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <LinkIncremental>true</LinkIncremental>
-    <IncludePath>C:\Users\libby\source\repos\Gameplay-Behavior-Monitor\GameplayMonitor</IncludePath>
+    <LinkIncremental>false</LinkIncremental>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <WarningLevel>Level3</WarningLevel>
+      <WarningLevel>Level4</WarningLevel>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -102,7 +104,8 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <WarningLevel>Level3</WarningLevel>
+      <WarningLevel>Level4</WarningLevel>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -126,19 +129,23 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="GameplayMonitor\Detection.cpp" />
     <ClCompile Include="GameplayMonitor\HardwareInfo.cpp" />
     <ClCompile Include="GameplayMonitor\Logger.cpp" />
     <ClCompile Include="GameplayMonitor\Main.cpp" />
     <ClCompile Include="GameplayMonitor\Processes.cpp" />
+    <ClCompile Include="GameplayMonitor\Telemetry.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="GameplayMonitor\Detection.h" />
     <ClInclude Include="GameplayMonitor\HardwareInfo.h" />
     <ClInclude Include="GameplayMonitor\Logger.h" />
     <ClInclude Include="GameplayMonitor\Processes.h" />
+    <ClInclude Include="GameplayMonitor\Telemetry.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="GameplayMonitor\Blacklist.txt" />
-    <Text Include="GameplayMonitor\logs.txt" />
+    <Text Include="GameplayMonitor\SampleTelemetry.csv" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

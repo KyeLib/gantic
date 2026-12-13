@@ -1,48 +1,51 @@
+#include "HardwareInfo.h"
 #include "Logger.h"
-#include "Processes.h"
 
+#define NOMINMAX
 #include <windows.h>
 #include <iphlpapi.h>
-#include <iostream>
+
+#include <iomanip>
 #include <sstream>
+#include <string>
+#include <vector>
 
 #pragma comment(lib, "iphlpapi.lib") // Link to IP Helper API
 
 void hardwareInfo() {
 
-
-    HW_PROFILE_INFO   HwProfInfo;
-    if (!GetCurrentHwProfile(&HwProfInfo))
-    {
+    HW_PROFILE_INFOA HwProfInfo{};
+    if (GetCurrentHwProfileA(&HwProfInfo))
+        Logger::info(std::string{ "Profile Guid = " } + HwProfInfo.szHwProfileGuid);
+    else
         Logger::error("GetCurrentHwProfile failed");
+
+    //Windows reports the size it needs, and it can grow between calls, so retry a few times
+    ULONG bufferSize{ 16 * sizeof(IP_ADAPTER_INFO) };
+    std::vector<IP_ADAPTER_INFO> adapters;
+    DWORD result{ ERROR_BUFFER_OVERFLOW };
+
+    for (int attempt = 0; attempt < 3 && result == ERROR_BUFFER_OVERFLOW; attempt++)
+    {
+        adapters.resize(bufferSize / sizeof(IP_ADAPTER_INFO) + 1);
+        bufferSize = static_cast<ULONG>(adapters.size() * sizeof(IP_ADAPTER_INFO));
+        result = GetAdaptersInfo(adapters.data(), &bufferSize);
+    }
+
+    if (result != ERROR_SUCCESS) {
+        Logger::error("Failed to get network adapter info, error code " + std::to_string(result));
         return;
     }
 
-    std::string GUID{ HwProfInfo.szHwProfileGuid };
-    Logger::info("Profile Guid = " + GUID);
-
-    IP_ADAPTER_INFO AdapterInfo[16];
-    DWORD dwBufLen = sizeof(AdapterInfo);
-
-    if (GetAdaptersInfo(AdapterInfo, &dwBufLen) != ERROR_SUCCESS) {
-        Logger::error("Failed to get network adapter info.");
-        return;
-    }
-
-    PIP_ADAPTER_INFO pAdapterInfo = AdapterInfo;
-
-    while (pAdapterInfo) {
+    for (const IP_ADAPTER_INFO* adapter = adapters.data(); adapter; adapter = adapter->Next) {
         std::ostringstream mac;
-        for (UINT i = 0; i < pAdapterInfo->AddressLength; i++) {
+        mac << std::hex << std::uppercase << std::setfill('0');
+        for (UINT i = 0; i < adapter->AddressLength; i++) {
             if (i != 0) mac << "-";
-            mac << std::hex << std::uppercase
-                << (pAdapterInfo->Address[i] < 16 ? "0" : "")
-                << (int)pAdapterInfo->Address[i];
+            mac << std::setw(2) << static_cast<int>(adapter->Address[i]);
         }
 
         Logger::info("MAC Address: " + mac.str());
-
-        pAdapterInfo = pAdapterInfo->Next;
     }
 
 }
