@@ -1,4 +1,6 @@
 # GameplayBehaviorMonitor
+[![Tests](https://github.com/KyeLib/Gameplay-Behavior-Monitor/actions/workflows/tests.yml/badge.svg?branch=working)](https://github.com/KyeLib/Gameplay-Behavior-Monitor/actions/workflows/tests.yml)
+
 A C++ project for analyzing in-game telemetry and detecting player behavior.
 
 ## Overview
@@ -28,6 +30,9 @@ Telemetry columns are `player,time_ms,x,y,inputs,score`. `inputs` is the number 
 
 Results go to the console, color coded, and to `monitor.log`. The log starts a new file at 1 MB and keeps 3 old ones.
 It includes this PC's hardware GUID and MAC addresses, so check it before sharing it. Git ignores it.
+
+## Running the tests
+In Visual Studio, open Test > Test Explorer and press Run All. GitHub also runs them on every push.
 
 ## Goals
 - [x] Design a C++ system for gameplay data analysis
